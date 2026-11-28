@@ -70,7 +70,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
-
+            eror("Affichage")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -96,7 +96,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
-
+        eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -111,7 +111,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
-
+ eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -126,6 +126,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
+             eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -139,6 +140,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
+             eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -192,6 +194,7 @@ function ajoute_selon_status(CARD, i, parent) {
             my_modal_5.querySelector('[name="Status-modify"]').value = data.status
             my_modal_5.querySelector('[name="idd"]').value = data.id
         } catch (error) {
+            eror("Modification")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -226,7 +229,8 @@ function ajoute_selon_status(CARD, i, parent) {
 //2: affichage d'erreur
 const eror_bare = document.getElementById("erorrr")
 const main = document.getElementById("main")
-export function eror() {
+export function eror(text) {
+    document.getElementById("erreur-text").textContent = `Error! ${text} failed.`
     eror_bare.classList.remove("hidden")
     main.classList.add("hidden")
 }
