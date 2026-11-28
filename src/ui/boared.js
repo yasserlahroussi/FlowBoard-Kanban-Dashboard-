@@ -63,22 +63,55 @@ function ajoute_selon_status(CARD, i, parent) {
     btn_delete.classList = "btn bg-[red] text-white"
     btn_delete.setAttribute("data-delete", CARD[i].id)
     btn_delete.addEventListener('click', async (e) => {
-        let id_delete = e.currentTarget.dataset.delete
-        showLoading()
-        try {
-            await deletee(id_delete)
-            let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
-            afficher_les_cartes(objet)
-        } catch (error) {
-            eror("Affichage")
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: "Something went wrong!",
-            });
-        } finally {
-            hideLoading()
-        }
+        console.log("khadam")
+        const swalWithBootstrapButtons = Swal.mixin({
+            customClass: {
+                confirmButton: "btn btn-success",
+                cancelButton: "btn btn-danger"
+            },
+            buttonsStyling: false
+        });
+        swalWithBootstrapButtons.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "No, cancel!",
+            reverseButtons: true
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                swalWithBootstrapButtons.fire({
+                    title: "Deleted!",
+                    text: "Tache supprimer avec success.",
+                    icon: "success"
+                });
+                let id_delete = e.currentTarget.dataset.delete
+                showLoading()
+                try {
+                    await deletee(id_delete)
+                    let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
+                    afficher_les_cartes(objet)
+                } catch (error) {
+                    eror("Affichage")
+                    Swal.fire({
+                        icon: "error",
+                        title: "Oops...",
+                        text: "Something went wrong!",
+                    });
+                } finally {
+                    hideLoading()
+                }
+            }
+            else if (result.dismiss === Swal.DismissReason.cancel) {
+
+                swalWithBootstrapButtons.fire({
+                    title: "Cancelled",
+                    text: "Votre tache n'a pas supprimer",
+                    icon: "error"
+                });
+            }
+        });
     })
     const btn_modifi = document.createElement("button")
     btn_modifi.textContent = "modify"
@@ -96,7 +129,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
-        eror("Changement de Status")
+            eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -111,7 +144,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
- eror("Changement de Status")
+            eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -126,7 +159,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
-             eror("Changement de Status")
+            eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
@@ -140,7 +173,7 @@ function ajoute_selon_status(CARD, i, parent) {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
-             eror("Changement de Status")
+            eror("Changement de Status")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
