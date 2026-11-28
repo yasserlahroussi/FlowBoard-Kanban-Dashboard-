@@ -64,6 +64,7 @@ function ajoute_selon_status(CARD, i, parent) {
     btn_delete.setAttribute("data-delete", CARD[i].id)
     btn_delete.addEventListener('click', async (e) => {
         console.log("khadam")
+        let id_delete = e.currentTarget.dataset.delete
         const swalWithBootstrapButtons = Swal.mixin({
             customClass: {
                 confirmButton: "btn btn-success",
@@ -86,7 +87,7 @@ function ajoute_selon_status(CARD, i, parent) {
                     text: "Tache supprimer avec success.",
                     icon: "success"
                 });
-                let id_delete = e.currentTarget.dataset.delete
+
                 showLoading()
                 try {
                     await deletee(id_delete)
