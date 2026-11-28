@@ -11,7 +11,7 @@ function actualiser() {
             let objet = await loaddata("", "", "")
             afficher_les_cartes(objet)
         } catch (error) {
-            eror()
+            eror("Affichage")
         } finally {
             hideLoading()
         }
@@ -31,7 +31,7 @@ function filtre() {
             let objet = await loaddata(filtre_input, value_assigne, value_holder)
             afficher_les_cartes(objet)
         } catch (error) {
-            eror()
+            eror("Recherche par assigne")
         } finally {
             hideLoading()
         }
@@ -50,7 +50,7 @@ function filtre() {
             let objet = await loaddata(filtre_input, value_assigne, value_holder)
             afficher_les_cartes(objet)
         } catch (error) {
-            eror()
+            eror("Recherche")
         } finally {
             hideLoading()
         }
@@ -67,7 +67,7 @@ function filtre() {
             let objet = await loaddata(filtre_input, value_assigne, value_holder)
             afficher_les_cartes(objet)
         } catch (error) {
-            eror()
+            eror("Filtre")
         } finally {
             hideLoading()
         }
@@ -75,25 +75,26 @@ function filtre() {
     })
     const rechercherrr = document.getElementById("recherche")
     const btn_init = document.getElementById("renitialiser")
-    btn_init.addEventListener('click', async (e) => {
-        rechercherrr.value = ""
-        assigne_delta.value = ""
-        filtre.value = ""
-        localStorage.setItem("propertyy", "")
-        localStorage.setItem("recherche", "")
-        localStorage.setItem("assigne", "")
-        showLoading()
-        try {
+
+    try {
+        btn_init.addEventListener('click', async (e) => {
+            rechercherrr.value = ""
+            assigne_delta.value = ""
+            filtre.value = ""
+            localStorage.setItem("propertyy", "")
+            localStorage.setItem("recherche", "")
+            localStorage.setItem("assigne", "")
+            showLoading()
             let objet = await loaddata(filtre.value, assigne_delta.value, rechercherrr.value)
             afficher_les_cartes(objet)
-        } catch (error) {
-            eror()
-        } finally {
-            hideLoading()
-        }
-    })
-
+        })
+    } catch (error) {
+        eror("Affichage")
+    } finally {
+        hideLoading()
+    }
 }
+
 
 const btn_modify = document.getElementById("submit-modify")
 const assigne_delta = document.getElementById("assignee_delta")
@@ -102,7 +103,7 @@ const rech = document.getElementById("recherche")
 const alert_modify_title = document.getElementById("alert-title-modify")
 const alert_modify_desc = document.getElementById("alert-description-modify")
 let check_title_ = true
-let check_description_= true
+let check_description_ = true
 my_modal_5.querySelector('[name="title-modify"]').addEventListener('input', (e) => {
     check_title_ = /^[\p{L}\p{N}][\p{L}\p{N}\s'’\-.,!?:()]{2,59}$/u.test(my_modal_5.querySelector('[name="title-modify"]').value)
     if (!check_title_) {
@@ -112,7 +113,7 @@ my_modal_5.querySelector('[name="title-modify"]').addEventListener('input', (e) 
     }
 })
 my_modal_5.querySelector('[name="Description-modify"]').addEventListener('input', (e) => {
-check_description_ = /^[\p{L}\p{N}][\p{L}\p{N}\s'’\-.,!?:()]{2,59}$/u.test(my_modal_5.querySelector('[name="Description-modify"]').value)
+    check_description_ = /^[\p{L}\p{N}][\p{L}\p{N}\s'’\-.,!?:()]{2,59}$/u.test(my_modal_5.querySelector('[name="Description-modify"]').value)
     if (!check_description_) {
         alert_modify_desc.classList.remove("hidden")
     } else {
@@ -121,7 +122,7 @@ check_description_ = /^[\p{L}\p{N}][\p{L}\p{N}\s'’\-.,!?:()]{2,59}$/u.test(my_
 })
 btn_modify.addEventListener('click', async (e) => {
     if (check_title_ && check_description_ && my_modal_5.querySelector('[name="payment-modify"]').value !== "" && my_modal_5.querySelector('[name="nom-modify"]').value !== "" && my_modal_5.querySelector('[name="Status-modify"]').value !== "") {
-          alert_modification.classList.add("hidden")
+        alert_modification.classList.add("hidden")
         let data = {
             id: my_modal_5.querySelector('[name="idd"]').value,
             title: my_modal_5.querySelector('[name="title-modify"]').value,
@@ -138,15 +139,16 @@ btn_modify.addEventListener('click', async (e) => {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
+            eror("Modification")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
                 text: "Something went wrong!",
             });
-        }finally{
+        } finally {
             hideLoading()
         }
-    }else{
+    } else {
         alert_modification.classList.remove("hidden")
     }
 })
@@ -158,13 +160,13 @@ try {
     let objet = await loaddata(priorityy, assigne, recherche)
     afficher_les_cartes(objet)
 } catch (error) {
-    eror(error)
+    eror("Affichage")
     Swal.fire({
         icon: "error",
         title: "Oops...",
         text: "Something went wrong!",
     });
-}finally{
+} finally {
     hideLoading()
 }
 
@@ -242,7 +244,7 @@ btn_submit.addEventListener('click', async (e) => {
         my_modal_1.querySelector('[name="payment"]').value !== "" &&
         my_modal_1.querySelector('[name="nom"]').value !== "" &&
         my_modal_1.querySelector('[name="Status"]').value !== "") {
-            alert_creation.classList.add("hidden")
+        alert_creation.classList.add("hidden")
         objet_ = {
             title: title_input.value,
             description: description.value,
@@ -269,16 +271,17 @@ btn_submit.addEventListener('click', async (e) => {
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
+            eror("Ajout")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
                 text: "Something went wrong!",
             });
-        }finally{
+        } finally {
             hideLoading()
         }
-    }else{
-     alert_creation.classList.remove("hidden")
+    } else {
+        alert_creation.classList.remove("hidden")
     }
 
 })
@@ -328,16 +331,17 @@ btn_IA.addEventListener("click", async (e) => {
         let num = Number(number_taches.value)
         showLoading()
         try {
-            await generer(tache_name.value, num,cle.value)
+            await generer(tache_name.value, num, cle.value)
             let objet = await loaddata(filtree.value, assigne_delta.value, rech.value)
             afficher_les_cartes(objet)
         } catch (error) {
+            eror("Génération")
             Swal.fire({
                 icon: "error",
                 title: "Oops...",
                 text: "Something went wrong!",
             });
-        }finally{
+        } finally {
             hideLoading()
         }
         number_taches.value = ""
