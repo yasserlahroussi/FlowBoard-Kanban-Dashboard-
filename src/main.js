@@ -76,23 +76,25 @@ function filtre() {
     const rechercherrr = document.getElementById("recherche")
     const btn_init = document.getElementById("renitialiser")
 
-    try {
-        btn_init.addEventListener('click', async (e) => {
+    btn_init.addEventListener('click', async (e) => {
+        try {
+            showLoading()
             rechercherrr.value = ""
             assigne_delta.value = ""
             filtre.value = ""
             localStorage.setItem("propertyy", "")
             localStorage.setItem("recherche", "")
             localStorage.setItem("assigne", "")
-            showLoading()
+
             let objet = await loaddata(filtre.value, assigne_delta.value, rechercherrr.value)
             afficher_les_cartes(objet)
-        })
-    } catch (error) {
-        eror("Affichage")
-    } finally {
-        hideLoading()
-    }
+
+        } catch (error) {
+            eror("Affichage")
+        } finally {
+            hideLoading()
+        }
+    })
 }
 
 
