@@ -351,3 +351,20 @@ btn_IA.addEventListener("click", async (e) => {
 
     }
 })
+//dark mode
+const html = document.getElementById("html-bare")
+const btn_dark = document.getElementById("check-dark")
+btn_dark.addEventListener('change', (e) => {
+    if (btn_dark.checked) {
+        console.log("checked")
+        html.setAttribute("data-theme", "dark")
+        localStorage.setItem('theme', 'dark')
+    } else {
+        console.log('change')
+        html.setAttribute("data-theme", "light")
+        localStorage.setItem('theme', 'light')
+    }
+
+})
+
+html.setAttribute("data-theme", localStorage.getItem('theme'))
