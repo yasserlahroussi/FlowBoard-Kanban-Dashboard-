@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="html-bare">
 
 <head>
     <meta charset="UTF-8">
@@ -71,7 +71,9 @@
 
                     </div>
             </dialog>
-            <button class="btn" id="nouveau-card" onclick="my_modal_1.showModal()">+Nouvelle card</button>
+            <div class="aura aura-dual">
+                    <button class="btn" id="nouveau-card" onclick="my_modal_1.showModal()">+Nouvelle card</button>
+            </div>
             <dialog id="my_modal_1" class="modal">
                 <div class="modal-box">
                     <input type="hidden" name="idd">
@@ -117,7 +119,9 @@
                     <button id="btn-submit" class="btn">submit</button>
                 </div>
             </dialog>
-            <button class="btn" onclick="my_modal_4.showModal()">Génerer les cartes avec IA : </button>
+            <div class="aura aura-dual">
+                <button class="btn" onclick="my_modal_4.showModal()">Génerer les cartes avec IA : </button>
+            </div>
             <dialog id="my_modal_4" class="modal">
                 <div class="modal-box w-11/12 max-w-5xl">
                     <h3 class="text-lg font-bold">Génerer votre carte(s)!</h3>
@@ -133,7 +137,9 @@
                         class="p-3 rounded-xl">
                     <div class="modal-action">
                         <span id="alert-Number-IA" class="text-xs text-[red] hidden">input invaliiid</span>
+                        <div class="aura aura-rainbow">
                         <button id="submit-IA" class="btn">Generer</button>
+                        </div>
                         <form method="dialog">
                             <button class="btn">Close</button>
                         </form>
@@ -209,9 +215,15 @@
             </div>
         </section>
     </main>
-    <section id="zero-cartes" class="hidden w-full bg-[grey] rounded-xl p-10 text-white ">
+    <section id="zero-cartes" class="hidden bg-[grey] rounded-xl p-20 m-10 text-white ">
         PAS DE CARTES VUEILLER GENERER DES CARTE AVEC IA OU BIEN VOUS MEME °°3
     </section>
+    <footer class="p-10">
+        <div>
+            Dark mode
+            <input type="checkbox" id="check-dark" value="synthwave" class="toggle theme-controller" />
+        </div>
+    </footer>
 </body>
 
 </html>
