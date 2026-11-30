@@ -236,6 +236,10 @@ function ajoute_selon_status(CARD, i, parent) {
             });
         }
     })
+    const divv = document.createElement("div")
+    divv.append(btn_modifi)
+    divv.classList=" aura aura-rainbow"
+    btn_modifi.classList="w-full btn"
     const description = document.createElement("p")
     description.classList = "text-[grey] text-xs"
     const priority = document.createElement("p")
@@ -257,7 +261,7 @@ function ajoute_selon_status(CARD, i, parent) {
     name.textContent = CARD[i].assignee
     div1.append(h3, description)
     div2.append(priority, name)
-    div_parent.append(div1, div2, btn_modifi, btn_delete, div_status)
+    div_parent.append(div1, div2, divv, btn_delete, div_status)
     parent.append(div_parent)
 }
 //2: affichage d'erreur

@@ -76,23 +76,25 @@ function filtre() {
     const rechercherrr = document.getElementById("recherche")
     const btn_init = document.getElementById("renitialiser")
 
-    try {
-        btn_init.addEventListener('click', async (e) => {
+    btn_init.addEventListener('click', async (e) => {
+        try {
+            showLoading()
             rechercherrr.value = ""
             assigne_delta.value = ""
             filtre.value = ""
             localStorage.setItem("propertyy", "")
             localStorage.setItem("recherche", "")
             localStorage.setItem("assigne", "")
-            showLoading()
+
             let objet = await loaddata(filtre.value, assigne_delta.value, rechercherrr.value)
             afficher_les_cartes(objet)
-        })
-    } catch (error) {
-        eror("Affichage")
-    } finally {
-        hideLoading()
-    }
+
+        } catch (error) {
+            eror("Affichage")
+        } finally {
+            hideLoading()
+        }
+    })
 }
 
 
@@ -349,3 +351,20 @@ btn_IA.addEventListener("click", async (e) => {
 
     }
 })
+//dark mode
+const html = document.getElementById("html-bare")
+const btn_dark = document.getElementById("check-dark")
+btn_dark.addEventListener('change', (e) => {
+    if (btn_dark.checked) {
+        console.log("checked")
+        html.setAttribute("data-theme", "dark")
+        localStorage.setItem('theme', 'dark')
+    } else {
+        console.log('change')
+        html.setAttribute("data-theme", "light")
+        localStorage.setItem('theme', 'light')
+    }
+
+})
+
+html.setAttribute("data-theme", localStorage.getItem('theme'))
